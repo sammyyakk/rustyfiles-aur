@@ -1,0 +1,37 @@
+pkgbase = rustyfiles-git
+	pkgdesc = Fast file manager written in Rust (GPUI), experimental Linux build
+	pkgver = r2512.b29346bc
+	pkgrel = 1
+	url = https://github.com/gelenmedya/rustyfiles
+	arch = x86_64
+	arch = aarch64
+	license = MIT
+	makedepends = git
+	makedepends = cargo
+	makedepends = clang
+	makedepends = cmake
+	makedepends = pkgconf
+	depends = wayland
+	depends = libxkbcommon
+	depends = libxkbcommon-x11
+	depends = vulkan-icd-loader
+	depends = fontconfig
+	depends = freetype2
+	depends = alsa-lib
+	depends = libxcb
+	depends = xdg-utils
+	optdepends = xdg-desktop-portal-hyprland: portal integration on Hyprland
+	optdepends = xdg-desktop-portal-gtk: file chooser / portal fallback
+	provides = rustyfiles
+	conflicts = rustyfiles
+	options = !lto
+	source = rustyfiles-git::git+https://github.com/Filliall/rustyfiles.git#branch=linux-pr3-cfg
+	source = com.rustyfiles.linux.desktop
+	source = 0001-unix-clean-path.patch
+	source = 0002-wayland-app-id.patch
+	sha256sums = SKIP
+	sha256sums = e789d0e0d3d74d3bd9e64bb959884be04685c0eb4cc63b1934312b897e6ec256
+	sha256sums = e60b7a4e4ff566d6bcb409e45ca8fc531417af6bc1b14f5ee18d275298d92694
+	sha256sums = 6fa6552856998842bc8a2b8e92e9e7ef26b4a72c2598ff40e2a88851ed50fb5b
+
+pkgname = rustyfiles-git

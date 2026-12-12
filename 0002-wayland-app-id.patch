@@ -1,0 +1,14 @@
+diff --git i/crates/rf-app/src/lib.rs w/crates/rf-app/src/lib.rs
+index f494cacc..47950504 100644
+--- i/crates/rf-app/src/lib.rs
++++ w/crates/rf-app/src/lib.rs
+@@ -513,6 +513,9 @@ fn open_main_window_handle(
+         display_id,
+         window_min_size: Some(size(px(720.), px(420.))),
+         window_background: crate::theme::window_material(WindowBackgroundAppearance::MicaBackdrop),
++        // Wayland compositors (Hyprland window rules, docks) match a window by its app_id
++        #[cfg(target_os = "linux")]
++        app_id: Some(installer::window_app_id().into()),
+         ..TitleBar::window_options()
+     };
+     match gpui_kit::open_window(options, cx, move |window, cx| cx.new(|cx| Workspace::new(start, ipc, window, cx))) {
